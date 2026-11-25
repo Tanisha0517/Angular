@@ -11,7 +11,7 @@ import { SignupComponent } from './signup/signup.component';
 import { HttpClientModule } from '@angular/common/http';
 import { RoleComponent } from './role/role.component';
 import { UserComponent } from './user/user.component';
-import { UserListComponent } from './user/user-list.component';
+import { UserlistComponent } from './user/user-list.component';
 import { RoleListComponent } from './role/role-list.component';
 import { MarksheetComponent } from './marksheet/marksheet.component';
 import { MarksheetListComponent } from './marksheet/marksheet-list.component';
@@ -27,7 +27,7 @@ import { MarksheetListComponent } from './marksheet/marksheet-list.component';
     SignupComponent,
     RoleComponent,
     UserComponent,
-    UserListComponent,
+    UserlistComponent,
     RoleListComponent,
     MarksheetComponent,
     MarksheetListComponent
