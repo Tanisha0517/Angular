@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpserviceService } from '../httpservice.service';
 
 @Component({
   selector: 'app-navabar',
@@ -9,10 +10,14 @@ import { Router } from '@angular/router';
 export class NavbarComponent {
 
   form: any = {
-    data: {}
+    data: {},
+    successMessage: '',
+    errorMessage: ''
   }
 
-  constructor(private router: Router){}
+  constructor(private router: Router,
+    private httpService: HttpserviceService
+  ){}
 
   isLogin() {
 
@@ -29,9 +34,28 @@ export class NavbarComponent {
 
   }
 
-  logout(){
-    localStorage.clear();
-    this.router.navigateByUrl('login')
-  }
+  // logout(){
+  //   localStorage.clear();
+  //   this.router.navigateByUrl('login')
+  // }
+
+  logout() {
+  this.httpService.get(
+    'http://localhost:8080/Auth/logout',
+    (response: any) => {
+      if (response.success == true) {
+        localStorage.clear();
+        console.log('response:', response)
+
+        this.form.successMessage = response.result.message;
+  
+        
+        this.router.navigateByUrl('login?successMessage=' + this.form.successMessage);
+
+      }
+
+    }
+  );
+}
 
 }
