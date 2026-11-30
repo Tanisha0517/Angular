@@ -13,8 +13,7 @@ import { RoleComponent } from './role/role.component';
 import { UserComponent } from './user/user.component';
 import { UserlistComponent } from './user/user-list.component';
 import { RoleListComponent } from './role/role-list.component';
-import { MarksheetComponent } from './marksheet/marksheet.component';
-import { MarksheetListComponent } from './marksheet/marksheet-list.component';
+
 
 
 @NgModule({
@@ -29,8 +28,7 @@ import { MarksheetListComponent } from './marksheet/marksheet-list.component';
     UserComponent,
     UserlistComponent,
     RoleListComponent,
-    MarksheetComponent,
-    MarksheetListComponent
+   
   ],
   imports: [
     BrowserModule,

@@ -6,6 +6,8 @@ import { SignupComponent } from './signup/signup.component';
 import { RoleComponent } from './role/role.component';
 import { UserComponent } from './user/user.component';
 import { UserlistComponent } from './user/user-list.component';
+import { RoleListComponent } from './role/role-list.component';
+
 const routes: Routes = [
 
   {
@@ -47,7 +49,18 @@ const routes: Routes = [
 {
     path: 'userlist',
     component: UserlistComponent
+},
+
+{
+  path: 'Role/:id',
+  component: RoleComponent
+},
+
+{
+    path: 'rolelist',
+    component: RoleListComponent
 }
+
 
 ];
 

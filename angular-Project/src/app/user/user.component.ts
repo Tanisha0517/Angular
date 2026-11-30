@@ -14,7 +14,8 @@ export class UserComponent implements OnInit {
     data: {},
     errorMessage: '',
     successMessage: '',
-    inputerror: {}
+    inputerror: {},
+    roleList: [],
   }
 
   selectedFile: any
@@ -31,7 +32,21 @@ export class UserComponent implements OnInit {
   ngOnInit() {
     if (this.form.data.id) {
       this.display();
+      
     }
+    this.preload();
+  }
+
+  preload(){
+    this.httpService.get('http://localhost:8080/User/preload', (response: any) => {
+      if (response.success == true) {
+        this.form.roleList = response.result.roleList;
+      } else {
+        this.form.errorMessage = response.result.message
+      }
+      console.log('response:', response)
+    }
+    )
   }
 
   display() {

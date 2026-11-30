@@ -46,11 +46,8 @@ export class NavbarComponent {
       if (response.success == true) {
         localStorage.clear();
         console.log('response:', response)
-
-        this.form.successMessage = response.result.message;
-  
         
-        this.router.navigateByUrl('login?successMessage=' + this.form.successMessage);
+        this.router.navigateByUrl('login?successMessage=' + response.result.message);
 
       }
 

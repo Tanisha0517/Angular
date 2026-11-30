@@ -1,5 +1,6 @@
 <div align="center">
-    <h2>Add Role</h2>
+     <h2 *ngIf="!form.data.id">Add Role</h2>
+        <h2 *ngIf="form.data.id">Update Role</h2>
     <h3 style="color: red;">{{form.errorMessage}}</h3>
     <h3 style="color: green;">{{form.successMessage}}</h3>
 

@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpserviceService } from '../httpservice.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-role',
   templateUrl: './role.component.html'
 })
-export class RoleComponent {
+export class RoleComponent implements OnInit {
 
   endpoint: any = 'http://localhost:8080/Role/save';
 
@@ -16,7 +17,32 @@ export class RoleComponent {
     inputerror: {}
   };
 
-  constructor(private httpService: HttpserviceService) { }
+  constructor(private httpService: HttpserviceService, private activatedRoute: ActivatedRoute) {
+
+    this.activatedRoute.params.subscribe((params: any) => {
+      this.form.data.id = params["id"];
+      console.log(this.form.data.id)
+    })
+
+  }
+
+  ngOnInit() {
+    if (this.form.data.id) {
+      this.display();
+    }
+  }
+
+  display() {
+
+    this.httpService.get('http://localhost:8080/Role/get/' + this.form.data.id, (response: any) => {
+      if (response.success == true) {
+        this.form.data = response.result.data;
+      } else {
+        this.form.errorMessage = 'record not found'
+      }
+
+    })
+  }
 
   save() {
 
@@ -38,7 +64,7 @@ export class RoleComponent {
 
       if (response.success == true) {
         this.form.successMessage = response.result.message;
-        this.form.data = {};
+        this.form.data = response.result.data;
       }
 
     });
